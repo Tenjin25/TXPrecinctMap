@@ -1,7 +1,8 @@
-"""Build 2026 county contest JSONs from the Texas SOS/Civix ENR feed.
+"""Build 2026 county contest JSONs from the Texas SOS/Civix results feed.
 
-The election-night feed is unofficial.  Its compact field names are decoded
-here and written in the same schema as the historical files in Data/contests.
+The compact feed is decoded into the atlas schema. This builder requires the
+official canvass report to be available and validates county sums against the
+statewide race summaries before writing any contest files.
 """
 
 from __future__ import annotations
@@ -112,6 +113,30 @@ def write_json(path: Path, value: Any) -> None:
     path.write_text(json.dumps(value, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
 
 
+def validate_statewide_totals(election_envelope: dict[str, Any], rows_by_contest: dict[str, list[dict[str, Any]]]) -> None:
+    summaries: dict[int, dict[str, Any]] = {}
+    for section in ("Federal", "StateWide", "Districted"):
+        for race in decode_json(election_envelope[section]).get("Races", []):
+            summaries[int(race["id"])] = race
+    for race_id, contest in RACE_TO_CONTEST.items():
+        race = summaries.get(race_id)
+        if race is None:
+            raise ValueError(f"Missing statewide race summary for {contest} ({race_id})")
+        expected = {"DEM": 0, "REP": 0, "other": 0}
+        for candidate in race.get("Candidates", []):
+            party = candidate.get("P")
+            bucket = party if party in ("DEM", "REP") else "other"
+            expected[bucket] += int(candidate.get("V", 0) or 0)
+        rows = rows_by_contest[contest]
+        actual = {
+            "DEM": sum(row["dem_votes"] for row in rows),
+            "REP": sum(row["rep_votes"] for row in rows),
+            "other": sum(row["other_votes"] for row in rows),
+        }
+        if actual != expected:
+            raise ValueError(f"County sums do not match state summary for {contest}: {actual} != {expected}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", default="Data", help="Atlas data directory")
@@ -120,6 +145,9 @@ def main() -> None:
     election_envelope = fetch_json(f"{API_ROOT}/election/{ELECTION_ID}")
     county_envelope = fetch_json(f"{API_ROOT}/election/countyInfo/{ELECTION_ID}")
     home = decode_json(election_envelope["Home"])
+    report_list = decode_json(election_envelope["ReportList"])
+    if not report_list.get("OfficialCanvassReport", {}).get("view"):
+        raise RuntimeError("Official canvass report is not available in the SOS feed")
     counties = decode_json(county_envelope["upload"])
     reporting = home.get("CountiesReporting", {})
     if int(reporting.get("CR", 0)) != 254 or int(reporting.get("CT", 0)) != 254:
@@ -129,6 +157,11 @@ def main() -> None:
 
     contests_dir = Path(args.data_dir).resolve() / "contests"
     rows_by_contest = build_rows(counties)
+    expected_counties = {row["county"] for row in json.loads((contests_dir / "governor_2026.json").read_text(encoding="utf-8"))["rows"]}
+    for contest, rows in rows_by_contest.items():
+        if len(rows) != 254 or {row["county"] for row in rows} != expected_counties:
+            raise ValueError(f"County set mismatch for {contest}")
+    validate_statewide_totals(election_envelope, rows_by_contest)
     manifest_path = contests_dir / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     entries = [
@@ -146,8 +179,23 @@ def main() -> None:
 
     entries.sort(key=lambda entry: (str(entry.get("contest_type", "")), int(entry.get("year", 0))))
     write_json(manifest_path, {"files": entries})
+    write_json(
+        contests_dir / "source_2026.json",
+        {
+            "election_id": ELECTION_ID,
+            "election_date": "2026-11-03",
+            "source_page": "https://goelect.txelections.civixapps.com/ivis-enr-ui/races",
+            "source_feed": f"{API_ROOT}/election/{ELECTION_ID}",
+            "source_county_feed": f"{API_ROOT}/election/countyInfo/{ELECTION_ID}",
+            "last_updated": home.get("LastUpdatedTime"),
+            "official_canvass_report_available": True,
+            "counties_reporting": int(reporting["CR"]),
+            "county_rows": len(counties),
+            "validated_against_statewide_summaries": sorted(rows_by_contest),
+        },
+    )
     print(
-        "[source] Texas SOS/Civix unofficial ENR; "
+        "[source] Texas SOS/Civix results with official canvass report available; "
         f"counties={reporting['CR']}/{reporting['CT']}; updated={home.get('LastUpdatedTime')}"
     )
 

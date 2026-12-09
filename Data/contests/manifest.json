@@ -71,10 +71,10 @@
       "contest_type": "agriculture_commissioner",
       "file": "agriculture_commissioner_2026.json",
       "rows": 254,
-      "dem_total": 4961035,
-      "rep_total": 4516235,
-      "other_total": 197500,
-      "total_votes": 9674770,
+      "dem_total": 5011606,
+      "rep_total": 4553965,
+      "other_total": 199311,
+      "total_votes": 9764882,
       "major_party_contested": true
     },
     {
@@ -148,10 +148,10 @@
       "contest_type": "attorney_general",
       "file": "attorney_general_2026.json",
       "rows": 254,
-      "dem_total": 5102010,
-      "rep_total": 4479898,
-      "other_total": 164318,
-      "total_votes": 9746226,
+      "dem_total": 5154152,
+      "rep_total": 4516516,
+      "other_total": 166061,
+      "total_votes": 9836729,
       "major_party_contested": true
     },
     {
@@ -225,10 +225,10 @@
       "contest_type": "comptroller",
       "file": "comptroller_2026.json",
       "rows": 254,
-      "dem_total": 4983999,
-      "rep_total": 4488794,
-      "other_total": 246757,
-      "total_votes": 9719550,
+      "dem_total": 5034423,
+      "rep_total": 4525984,
+      "other_total": 249812,
+      "total_votes": 9810219,
       "major_party_contested": true
     },
     {
@@ -291,10 +291,10 @@
       "contest_type": "court_of_criminal_appeals_place_3",
       "file": "court_of_criminal_appeals_place_3_2026.json",
       "rows": 254,
-      "dem_total": 4809543,
-      "rep_total": 4578817,
-      "other_total": 229430,
-      "total_votes": 9617790,
+      "dem_total": 4859828,
+      "rep_total": 4617674,
+      "other_total": 231915,
+      "total_votes": 9709417,
       "major_party_contested": true
     },
     {
@@ -324,10 +324,10 @@
       "contest_type": "court_of_criminal_appeals_place_4",
       "file": "court_of_criminal_appeals_place_4_2026.json",
       "rows": 254,
-      "dem_total": 4966146,
-      "rep_total": 4635837,
+      "dem_total": 5017540,
+      "rep_total": 4675428,
       "other_total": 0,
-      "total_votes": 9601983,
+      "total_votes": 9692968,
       "major_party_contested": true
     },
     {
@@ -467,10 +467,10 @@
       "contest_type": "court_of_criminal_appeals_place_9",
       "file": "court_of_criminal_appeals_place_9_2026.json",
       "rows": 254,
-      "dem_total": 5012169,
-      "rep_total": 4579551,
+      "dem_total": 5064407,
+      "rep_total": 4618409,
       "other_total": 0,
-      "total_votes": 9591720,
+      "total_votes": 9682816,
       "major_party_contested": true
     },
     {
@@ -599,10 +599,10 @@
       "contest_type": "governor",
       "file": "governor_2026.json",
       "rows": 254,
-      "dem_total": 5198441,
-      "rep_total": 4501544,
-      "other_total": 150741,
-      "total_votes": 9850726,
+      "dem_total": 5253023,
+      "rep_total": 4540462,
+      "other_total": 153211,
+      "total_votes": 9946696,
       "major_party_contested": true
     },
     {
@@ -676,10 +676,10 @@
       "contest_type": "land_commissioner",
       "file": "land_commissioner_2026.json",
       "rows": 254,
-      "dem_total": 4983631,
-      "rep_total": 4554225,
-      "other_total": 154149,
-      "total_votes": 9692005,
+      "dem_total": 5034502,
+      "rep_total": 4592241,
+      "other_total": 155927,
+      "total_votes": 9782670,
       "major_party_contested": true
     },
     {
@@ -753,10 +753,10 @@
       "contest_type": "lieutenant_governor",
       "file": "lieutenant_governor_2026.json",
       "rows": 254,
-      "dem_total": 5052275,
-      "rep_total": 4462209,
-      "other_total": 257813,
-      "total_votes": 9772297,
+      "dem_total": 5105148,
+      "rep_total": 4500447,
+      "other_total": 260938,
+      "total_votes": 9866533,
       "major_party_contested": true
     },
     {
@@ -984,10 +984,10 @@
       "contest_type": "railroad_commissioner",
       "file": "railroad_commissioner_2026.json",
       "rows": 254,
-      "dem_total": 5071715,
-      "rep_total": 4404157,
-      "other_total": 186620,
-      "total_votes": 9662492,
+      "dem_total": 5123516,
+      "rep_total": 4439986,
+      "other_total": 188247,
+      "total_votes": 9751749,
       "major_party_contested": true
     },
     {
@@ -995,10 +995,10 @@
       "contest_type": "supreme_court_chief_justice",
       "file": "supreme_court_chief_justice_2026.json",
       "rows": 254,
-      "dem_total": 5070896,
-      "rep_total": 4602468,
+      "dem_total": 5124011,
+      "rep_total": 4640847,
       "other_total": 0,
-      "total_votes": 9673364,
+      "total_votes": 9764858,
       "major_party_contested": true
     },
     {
@@ -1083,10 +1083,10 @@
       "contest_type": "supreme_court_place_2_unexpired",
       "file": "supreme_court_place_2_unexpired_2026.json",
       "rows": 254,
-      "dem_total": 5037021,
-      "rep_total": 4607574,
+      "dem_total": 5089682,
+      "rep_total": 4647016,
       "other_total": 0,
-      "total_votes": 9644595,
+      "total_votes": 9736698,
       "major_party_contested": true
     },
     {
@@ -1336,10 +1336,10 @@
       "contest_type": "supreme_court_place_7",
       "file": "supreme_court_place_7_2026.json",
       "rows": 254,
-      "dem_total": 5080500,
-      "rep_total": 4549955,
+      "dem_total": 5133753,
+      "rep_total": 4588389,
       "other_total": 0,
-      "total_votes": 9630455,
+      "total_votes": 9722142,
       "major_party_contested": true
     },
     {
@@ -1380,10 +1380,10 @@
       "contest_type": "supreme_court_place_8",
       "file": "supreme_court_place_8_2026.json",
       "rows": 254,
-      "dem_total": 5002495,
-      "rep_total": 4620162,
+      "dem_total": 5054849,
+      "rep_total": 4659472,
       "other_total": 0,
-      "total_votes": 9622657,
+      "total_votes": 9714321,
       "major_party_contested": true
     },
     {
@@ -1512,10 +1512,10 @@
       "contest_type": "us_senate",
       "file": "us_senate_2026.json",
       "rows": 254,
-      "dem_total": 5410057,
-      "rep_total": 4228924,
-      "other_total": 193784,
-      "total_votes": 9832765,
+      "dem_total": 5469631,
+      "rep_total": 4264317,
+      "other_total": 196605,
+      "total_votes": 9930553,
       "major_party_contested": true
     }
   ]
