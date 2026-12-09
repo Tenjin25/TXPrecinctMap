@@ -1,0 +1,28 @@
+{
+  "election_id": 53815,
+  "election_date": "2026-11-03",
+  "source_page": "https://goelect.txelections.civixapps.com/ivis-enr-ui/races",
+  "source_feed": "https://goelect.txelections.civixapps.com/api-ivis-system/api/s3/enr/election/53815",
+  "source_county_feed": "https://goelect.txelections.civixapps.com/api-ivis-system/api/s3/enr/election/countyInfo/53815",
+  "last_updated": "Dec 08, 2026 20:22:55",
+  "official_canvass_report_available": true,
+  "counties_reporting": 254,
+  "county_rows": 254,
+  "validated_against_statewide_summaries": [
+    "agriculture_commissioner",
+    "attorney_general",
+    "comptroller",
+    "court_of_criminal_appeals_place_3",
+    "court_of_criminal_appeals_place_4",
+    "court_of_criminal_appeals_place_9",
+    "governor",
+    "land_commissioner",
+    "lieutenant_governor",
+    "railroad_commissioner",
+    "supreme_court_chief_justice",
+    "supreme_court_place_2_unexpired",
+    "supreme_court_place_7",
+    "supreme_court_place_8",
+    "us_senate"
+  ]
+}
