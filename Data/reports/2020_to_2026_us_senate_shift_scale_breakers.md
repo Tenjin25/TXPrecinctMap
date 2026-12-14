@@ -12,6 +12,21 @@ This report covers counties. The repository has earlier-year district allocation
 |---|---:|---:|---:|
 | Counties | 26 | 26 | 0 |
 
+## Population and turnout context
+
+The 26 qualifying counties had **3,361,113 residents** in the 2025 Census estimates, **10.60% of Texas’s population**. They cast **953,882 votes** in the 2026 U.S. Senate race, **9.61% of the statewide total**. Statewide, the R−D margin moved from Cornyn +9.64 in the 2020 U.S. Senate race to Talarico +12.14 in 2026, a D+21.78 shift. These totals show the size of the electorate in the counties that crossed the 25-point threshold; they do not isolate the cause of the shift.
+
+Largest qualifying counties by 2025 population:
+
+| County | 2025 residents | 2026 Senate votes | Shift |
+|---|---:|---:|---:|
+| Hidalgo | 921,549 | 203,234 | D+30.86 |
+| Brazoria | 419,080 | 142,168 | D+26.25 |
+| Hays | 304,390 | 120,185 | D+26.41 |
+| Brazos | 249,088 | 80,226 | D+26.49 |
+| Ellis | 240,867 | 88,840 | D+32.38 |
+| Johnson | 218,048 | 70,209 | D+27.40 |
+
 ## Counties
 
 | Area | 2020 margin | 2026 margin | Shift |
@@ -45,4 +60,4 @@ This report covers counties. The repository has earlier-year district allocation
 
 ## Source
 
-Generated from [`Data/contests/us_senate_2020.json`](../contests/us_senate_2020.json), [`Data/contests/us_senate_2026.json`](../contests/us_senate_2026.json), and the [2026 source metadata](../contests/source_2026.json). The 2026 results originate from the [Texas Secretary of State election results page](https://goelect.txelections.civixapps.com/ivis-enr-ui/races).
+Generated from [`Data/contests/us_senate_2020.json`](../contests/us_senate_2020.json), [`Data/contests/us_senate_2026.json`](../contests/us_senate_2026.json), the [2025 Census county population estimates](../tx_county_population_estimates_2025.csv), and the [2026 source metadata](../contests/source_2026.json). The 2026 results originate from the [Texas Secretary of State election results page](https://goelect.txelections.civixapps.com/ivis-enr-ui/races).

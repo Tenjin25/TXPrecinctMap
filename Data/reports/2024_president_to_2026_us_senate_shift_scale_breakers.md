@@ -12,6 +12,21 @@ This report covers counties. The repository has earlier-year district allocation
 |---|---:|---:|---:|
 | Counties | 54 | 54 | 0 |
 
+## Population and turnout context
+
+The 54 qualifying counties had **13,424,388 residents** in the 2025 Census estimates, **42.34% of Texas’s population**. They cast **3,779,367 votes** in the 2026 U.S. Senate race, **38.06% of the statewide total**. Statewide, the R−D margin moved from Trump +13.68 in the 2024 president race to Talarico +12.14 in 2026, a D+25.82 shift. These totals show the size of the electorate in the counties that crossed the 25-point threshold; they do not isolate the cause of the shift.
+
+Largest qualifying counties by 2025 population:
+
+| County | 2025 residents | 2026 Senate votes | Shift |
+|---|---:|---:|---:|
+| Harris | 5,045,026 | 1,387,197 | D+27.43 |
+| Bexar | 2,160,088 | 666,293 | D+25.75 |
+| Fort Bend | 975,191 | 333,191 | D+27.03 |
+| Hidalgo | 921,549 | 203,234 | D+49.33 |
+| El Paso | 877,858 | 220,662 | D+32.85 |
+| Cameron | 433,946 | 102,148 | D+44.30 |
+
 ## Counties
 
 | Area | 2024 margin | 2026 margin | Shift |
@@ -73,4 +88,4 @@ This report covers counties. The repository has earlier-year district allocation
 
 ## Source
 
-Generated from [`Data/contests/president_2024.json`](../contests/president_2024.json), [`Data/contests/us_senate_2026.json`](../contests/us_senate_2026.json), and the [2026 source metadata](../contests/source_2026.json). The 2026 results originate from the [Texas Secretary of State election results page](https://goelect.txelections.civixapps.com/ivis-enr-ui/races).
+Generated from [`Data/contests/president_2024.json`](../contests/president_2024.json), [`Data/contests/us_senate_2026.json`](../contests/us_senate_2026.json), the [2025 Census county population estimates](../tx_county_population_estimates_2025.csv), and the [2026 source metadata](../contests/source_2026.json). The 2026 results originate from the [Texas Secretary of State election results page](https://goelect.txelections.civixapps.com/ivis-enr-ui/races).
