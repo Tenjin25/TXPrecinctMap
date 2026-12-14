@@ -79,6 +79,11 @@ The app reads prebuilt assets from `Data/`.
 - TIGER/Line and election shapefile ZIP bundles
 - Crosswalk and block assignment inputs (NHGIS/block-based joins)
 
+### Shift-scale reports
+
+- [2020 U.S. Senate to 2026 U.S. Senate](Data/reports/2020_to_2026_us_senate_shift_scale_breakers.md)
+- [2024 president to 2026 U.S. Senate](Data/reports/2024_president_to_2026_us_senate_shift_scale_breakers.md)
+
 ## Contest Taxonomy And Judicial Normalization
 
 Canonical contest keys include statewide executive, federal, and judicial contests such as:
