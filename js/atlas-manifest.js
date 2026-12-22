@@ -90,6 +90,34 @@
     return out;
   }
 
+  function isSameRailroadCommissionerSeatYear(year, referenceYear) {
+    const y = Number(year);
+    const reference = Number(referenceYear);
+    return Number.isInteger(y) && Number.isInteger(reference) &&
+      y > 0 && reference > 0 && (reference - y) % 6 === 0;
+  }
+
+  function getPriorContestYearsFromAvailableYears(contestType, year, availableYears) {
+    const ct = String(contestType || '').trim();
+    const y = Number(year);
+    if (!Number.isInteger(y) || y <= 0) return [];
+    const years = (Array.isArray(availableYears) ? availableYears : [])
+      .map(Number)
+      .filter(v => Number.isInteger(v) && v > 0 && v < y)
+      .sort((a, b) => b - a);
+    if (ct === 'railroad_commissioner') {
+      // The three seats share one contest key, but each returns on a six-year cycle.
+      return years.filter(v => isSameRailroadCommissionerSeatYear(v, y));
+    }
+    if (ct === 'us_senate') {
+      const preferred = [y - 6, y - 12].filter(v => years.includes(v));
+      return [...preferred, ...years.filter(v => !preferred.includes(v))];
+    }
+    // Judicial years have already been filtered to the same numbered place or
+    // chief/presiding seat. An unexpired-term election can be the nearest prior.
+    return years;
+  }
+
   function pickPriorJudicialFamilyEntry(familyEntries, year) {
     const targetYear = Number(year);
     if (!Number.isFinite(targetYear) || !Array.isArray(familyEntries) || !familyEntries.length) {
@@ -110,6 +138,8 @@
     getJudicialSeatFamilyKey,
     judicialContestTypeMatchesFamily,
     listJudicialFamilyManifestEntries,
-    pickPriorJudicialFamilyEntry
+    pickPriorJudicialFamilyEntry,
+    isSameRailroadCommissionerSeatYear,
+    getPriorContestYearsFromAvailableYears
   };
 }));

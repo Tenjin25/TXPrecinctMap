@@ -70,6 +70,9 @@ def parse_place_number(office_upper: str) -> Optional[int]:
 def map_supreme_court_office(office_upper: str) -> Optional[str]:
     if not re.search(r"SUPREME\s+(?:COURT|CRT|CT)\b", office_upper, flags=re.I):
         return None
+    if re.search(r"\bCHIEF\s+JUSTICE\b", office_upper, flags=re.I):
+        suffix = "_unexpired" if "UNEXPIRED" in office_upper else ""
+        return f"supreme_court_chief_justice{suffix}"
     place = parse_place_number(office_upper)
     if place is None or not (1 <= place <= 9):
         return None

@@ -10614,7 +10614,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <script src="./js/atlas-data.js?v=2026-11-04-results-v1"></script>
     <script src="./js/atlas-display.js?v=2026-11-04-results-v1"></script>
     <script src="./js/atlas-election.js?v=2026-11-04-results-v1"></script>
-    <script src="./js/atlas-manifest.js?v=2026-11-04-results-v1"></script>
+    <script src="./js/atlas-manifest.js?v=seat-aware-flips-v1"></script>
     <script src="./js/atlas-modeling.js?v=2026-11-04-results-v1"></script>
     <script src="./js/atlas-regions.js?v=2026-11-04-results-v1"></script>
     <script src="./js/atlas-trends.js?v=2026-11-04-results-v1"></script>
@@ -11596,10 +11596,16 @@ document.addEventListener('DOMContentLoaded', function() {
           });
         });
       }
+      const selectedYear = Number(currentContestMeta?.year);
+      const railroadReferenceYear = ct === 'railroad_commissioner'
+        ? (Number.isInteger(Number(yearHint)) ? Number(yearHint) : selectedYear)
+        : NaN;
       const byYear = new Map();
       raw.forEach(e => {
         const y = Number(e.year);
         if (!Number.isFinite(y)) return;
+        if (Number.isInteger(railroadReferenceYear) && railroadReferenceYear > 0 &&
+            !window.AtlasManifest.isSameRailroadCommissionerSeatYear(y, railroadReferenceYear)) return;
         const existing = byYear.get(y);
         if (!existing) {
           byYear.set(y, e);
@@ -11667,24 +11673,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function getPriorContestYearsFromAvailableYears(contestType, year, availableYears) {
-      const ct = String(contestType || '').trim();
-      const y = Number(year);
-      const years = Array.isArray(availableYears)
-        ? availableYears.map(Number).filter(v => Number.isFinite(v) && v < y).sort((a, b) => a - b)
-        : [];
-      if (!years.length) return [];
-      if (ct === 'us_senate') {
-        const preferred = [y - 6, y - 12].filter(v => years.includes(v));
-        const rest = years.filter(v => !preferred.includes(v)).sort((a, b) => b - a);
-        return [...preferred, ...rest];
-      }
-      // Judicial seat families (named + seat_NN): always prefer the most recent
-      // earlier election for that seat. Preferring y-8/y-16 first caused counties
-      // to compare e.g. 2018 seats to 2002 when a nearer family year existed.
-      if (getJudicialSeatFamilyKey(ct, y)) {
-        return years.slice().sort((a, b) => b - a);
-      }
-      return years.slice().sort((a, b) => b - a);
+      return window.AtlasManifest.getPriorContestYearsFromAvailableYears(contestType, year, availableYears);
     }
 
     function getVoteDeltaPairsForTooltip(contestType, toYear, maxPairs = 2) {
@@ -11695,43 +11684,17 @@ document.addEventListener('DOMContentLoaded', function() {
 
       const years = getAvailableContestYearsForType(ct, y);
       if (Array.isArray(years) && years.length) {
-        let prev = null;
-        // Prefer "last time this contest was up" when a seat/class cadence exists.
-        // US Senate is a special case: same seat repeats every 6 years, but NC has two seats so
-        // the generic series contains elections every 2 years. For deltas, prefer same-class y-6
-        // when available, otherwise fall back to the most recent earlier year.
-        // Judicial seat families use the most recent earlier family year (not a fixed y-8 gap).
-        if (ct === 'us_senate') {
-          const preferred = y - 6;
-          if (years.includes(preferred)) prev = preferred;
-        }
-        if (!Number.isFinite(prev)) {
-          for (let i = years.length - 1; i >= 0; i -= 1) {
-            const yr = Number(years[i]);
-            if (!Number.isFinite(yr)) continue;
-            if (yr < y) { prev = yr; break; }
-          }
-        }
+        const prev = getPriorContestYearsFromAvailableYears(ct, y, years)[0];
         if (Number.isFinite(prev)) {
           pairs.push({ from: prev, to: y });
           if (pairs.length >= (Number(maxPairs) || 0)) return pairs;
-
-          let prevPrev = null;
-          if (ct === 'us_senate') {
-            const preferredPrev = prev - 6;
-            if (years.includes(preferredPrev)) prevPrev = preferredPrev;
-          }
-          if (!Number.isFinite(prevPrev)) {
-            for (let i = years.length - 1; i >= 0; i -= 1) {
-              const yr = Number(years[i]);
-              if (!Number.isFinite(yr)) continue;
-              if (yr < prev) { prevPrev = yr; break; }
-            }
-          }
+          const prevPrev = getPriorContestYearsFromAvailableYears(ct, prev, years)[0];
           if (Number.isFinite(prevPrev)) pairs.push({ from: prevPrev, to: prev });
           return pairs.slice(0, Math.max(0, Number(maxPairs) || 0));
         }
       }
+      // An absent six-year match is missing data, not a different commission seat.
+      if (ct === 'railroad_commissioner') return pairs;
 
       // Fallback: assume 4-year cycles (presidential / many statewide) and let strict loaders decide availability.
       const fy = y - 4;
@@ -11796,9 +11759,11 @@ document.addEventListener('DOMContentLoaded', function() {
             }
           } catch (_) {}
 
+          const fromType = resolveJudicialFamilyContestTypeForYear(ct, ty, fy);
+          const toType = resolveJudicialFamilyContestTypeForYear(ct, ty, ty);
           const [fromBundle, toBundle] = await Promise.all([
-            ensureCountyAggregateBundle(ct, fy, { strict: true }),
-            ensureCountyAggregateBundle(ct, ty, { strict: true })
+            ensureCountyAggregateBundle(fromType, fy, { strict: true }),
+            ensureCountyAggregateBundle(toType, ty, { strict: true })
           ]);
           if (!(fromBundle && toBundle)) {
             countyVoteDeltaCacheByPair.set(key, cache);
@@ -23789,7 +23754,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
     async function getCountyTrendSeries(contestType, countyName) {
       const familyKey = getJudicialSeatFamilyKey(contestType);
-      const cacheKey = `${familyKey || String(contestType || '').trim()}|${String(countyName || '').trim().toUpperCase()}`;
+      const seatYear = contestType === 'railroad_commissioner' ? Number(currentContestMeta?.year) || '' : '';
+      const cacheKey = `${familyKey || String(contestType || '').trim()}|${String(countyName || '').trim().toUpperCase()}|${seatYear}`;
       try {
         const cached = countyTrendSeriesCache && countyTrendSeriesCache.get ? countyTrendSeriesCache.get(cacheKey) : null;
         if (Array.isArray(cached)) return cached.slice();

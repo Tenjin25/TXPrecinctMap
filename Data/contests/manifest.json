@@ -991,6 +991,17 @@
       "major_party_contested": true
     },
     {
+      "year": 2020,
+      "contest_type": "supreme_court_chief_justice",
+      "file": "supreme_court_chief_justice_2020.json",
+      "rows": 254,
+      "dem_total": 4893402,
+      "rep_total": 5827085,
+      "other_total": 277491,
+      "total_votes": 10997978,
+      "major_party_contested": true
+    },
+    {
       "year": 2026,
       "contest_type": "supreme_court_chief_justice",
       "file": "supreme_court_chief_justice_2026.json",
