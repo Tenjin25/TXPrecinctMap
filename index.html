@@ -10200,7 +10200,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <span class="section-kicker">Quick Jumps</span>
                 <div class="controls-subtitle">Wide regions</div>
                 <div class="region-jumps" id="region-jumps">
-                  <button type="button" class="region-jump-btn" data-region-jump="dfw_metro">DFW Metro</button>
+                  <button type="button" class="region-jump-btn" data-region-jump="dfw_metro">DFW Metroplex</button>
                   <button type="button" class="region-jump-btn" data-region-jump="houston_metro">Houston Metro</button>
                   <button type="button" class="region-jump-btn" data-region-jump="central_texas">Central Texas</button>
                   <button type="button" class="region-jump-btn" data-region-jump="san_antonio_metro">San Antonio</button>
@@ -10652,8 +10652,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Cache destroyer token for static data requests.
     // Bump this value when you want browsers/CDNs to fetch fresh files immediately.
-    const DATA_CACHE_BUSTER = '2026-12-nickname-surnames-v1';
-    const APP_BUILD_ID = '2026-12-nickname-surnames-v1';
+    const DATA_CACHE_BUSTER = '2026-12-dfw-metroplex-v1';
+    const APP_BUILD_ID = '2026-12-dfw-metroplex-v1';
 
     function withCacheBuster(path) {
       return window.AtlasData.withCacheBuster(path, DATA_CACHE_BUSTER);
@@ -10740,7 +10740,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Texas regional groupings power camera jumps and regional election rollups.
     const REGION_JUMPS = {
       dfw_metro: {
-        label: 'DFW Metro',
+        label: 'DFW Metroplex',
         bounds: [[-98.2, 31.9], [-95.9, 33.6]],
         counties: ['Dallas', 'Tarrant', 'Collin', 'Denton', 'Rockwall', 'Kaufman', 'Ellis', 'Johnson', 'Parker', 'Wise']
       },
