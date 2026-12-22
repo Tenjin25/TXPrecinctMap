@@ -10652,8 +10652,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Cache destroyer token for static data requests.
     // Bump this value when you want browsers/CDNs to fetch fresh files immediately.
-    const DATA_CACHE_BUSTER = '2026-12-seat-aware-flips-v1';
-    const APP_BUILD_ID = '2026-12-seat-aware-flips-v1';
+    const DATA_CACHE_BUSTER = '2026-12-nickname-surnames-v1';
+    const APP_BUILD_ID = '2026-12-nickname-surnames-v1';
 
     function withCacheBuster(path) {
       return window.AtlasData.withCacheBuster(path, DATA_CACHE_BUSTER);
@@ -21621,7 +21621,9 @@ document.addEventListener('DOMContentLoaded', function() {
       const raw = (name || '').toString().trim();
       if (!raw) return fallback;
       const ticketLead = stripRunningMateName(raw);
-      const nickPreferred = applyParentheticalNickname(ticketLead);
+      // Quoted ballot nicknames are given names, not part of a compound surname.
+      const withoutQuotedNickname = ticketLead.replace(/"[^"]+"|“[^”]+”/g, ' ');
+      const nickPreferred = applyParentheticalNickname(withoutQuotedNickname);
       const spaced = normalizeCandidateNameSpacing(nickPreferred);
       const cleaned = spaced.replace(/\([^)]*\)/g, ' ').replace(/[^A-Za-z .'-]/g, ' ').replace(/\s+/g, ' ').trim();
       if (!cleaned) return fallback;
